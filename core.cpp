@@ -12,7 +12,7 @@
 std::vector<UsbDevice> getUsbDevices() {
     std::vector<UsbDevice> tempV;
     UsbDevice tempD;
-    int nextId = 0;
+    int nextId = 1;
 
     std::system("lsblk -d -o NAME,SIZE,MODEL,TRAN | grep usb > /tmp/diskduck_usbdevices.txt");
     std::ifstream file("/tmp/diskduck_usbdevices.txt");
@@ -119,7 +119,7 @@ void initialize() {
         try {
             std::string tempString;
             std::getline(std::cin, tempString);
-            deviceId = std::stoi(tempString);
+            deviceId = std::stoi(tempString) - 1;
             devicePath = devices.at(deviceId).path;
             okay = true;
         }
