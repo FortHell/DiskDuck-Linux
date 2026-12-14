@@ -78,12 +78,20 @@ std::string getImageFile() {
 
 void flash(std::string devicePath, std::string imagePath) {
     std::string response;
+    int exitCode = -1;
 
     std::cout << "Are you sure you want to flash this USB device? All data on the USB drive will be lost permanently.\nAre you sure? (y/N): ";
     std::getline(std::cin, response);
 
     if (response == "y" || response == "Y") {
-        std::system(("sudo dd if=" + imagePath + " of=" + devicePath + " bs=4M status=progress oflag=sync").c_str());
+        exitCode = std::system(("sudo dd if=" + imagePath + " of=" + devicePath + " bs=4M status=progress oflag=sync").c_str());
+
+        if (exitCode == 0) {
+        std::cout << "Flashing finished. You can now restart your PC.\nDiskDuck has been closed.\n";
+        }
+        else {
+            std::cout << "There was an error flashing your device.\nDiskDuck has been closed.\n";
+        }
     }
     else {
         std::cout << "Aborting...\nDiskDuck has been closed.\n";
