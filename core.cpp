@@ -76,6 +76,15 @@ std::string getImageFile() {
     return "\"" + temp + "\"";
 }
 
+void unmount(std::string devicePath) {
+    std::system(("sudo umount " + devicePath + "* 2>/dev/null").c_str());
+
+    if (std::system(("grep -q '^" + devicePath + "' /proc/mounts").c_str()) == 0) {
+        std::cout << "Your drive is busy and cannot be unmounted. Please close any programs which are using that USB drive.\nDiskDuck has been closed.\n";
+        std::exit(1);
+    }
+}
+
 void flash(std::string devicePath, std::string imagePath) {
     std::string response;
     int exitCode = -1;
@@ -84,6 +93,7 @@ void flash(std::string devicePath, std::string imagePath) {
     std::getline(std::cin, response);
 
     if (response == "y" || response == "Y") {
+        unmount(devicePath);
         exitCode = std::system(("sudo dd if=" + imagePath + " of=" + devicePath + " bs=4M status=progress oflag=sync").c_str());
 
         if (exitCode == 0) {
